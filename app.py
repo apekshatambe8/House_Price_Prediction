@@ -210,12 +210,20 @@ html, body, .stApp {{ background:var(--cream); color:var(--plum); font-family:'I
 .hm-sub {{ margin:0 0 14px; font-size:.93rem; color:var(--muted); }}
 [data-testid="stVerticalBlockBorderWrapper"]:has(.hm-h) {{ background:#fff; border:1px solid rgba(237,190,202,.9) !important; border-radius:20px; padding:1.1rem 1.2rem .6rem; box-shadow:0 16px 34px -26px rgba(113,61,80,.8); }}
 .stApp [data-testid="stWidgetLabel"] p {{ font-weight:600; font-size:.95rem; }}
-.stApp [data-baseweb="input"], .stApp [data-baseweb="base-input"] {{ background:#fff !important; border-radius:12px !important; }}
-.stApp [data-baseweb="input"] {{ border:1.5px solid var(--pink) !important; transition:.18s; }}
-.stApp [data-baseweb="input"]:hover {{ border-color:var(--rose) !important; }}
-.stApp [data-baseweb="input"]:focus-within {{ border-color:var(--rose) !important; box-shadow:0 0 0 4px rgba(203,112,135,.2); }}
-.stApp [data-baseweb="input"] input {{ color:var(--plum) !important; font-weight:600; background:#fff !important; }}
-.stApp [data-testid="stNumberInputStepUp"], .stApp [data-testid="stNumberInputStepDown"] {{ background:var(--blush) !important; color:var(--plum) !important; }}
+/* number inputs: cream fields with a soft pink border (overrides Streamlit's dark/default widget colours) */
+.stApp [data-testid="stNumberInput"] div[data-baseweb="input"],
+.stApp [data-testid="stNumberInput"] div[data-baseweb="base-input"],
+.stApp [data-testid="stNumberInput"] div[data-baseweb="input"] > div,
+.stApp [data-testid="stNumberInputContainer"],
+.stApp [data-testid="stNumberInputContainer"] > div {{ background:#FFF1E4 !important; background-color:#FFF1E4 !important; }}
+.stApp [data-testid="stNumberInput"] div[data-baseweb="input"] {{ border:1.5px solid var(--pink) !important; border-radius:12px !important; overflow:hidden; transition:.18s; }}
+.stApp [data-testid="stNumberInput"] div[data-baseweb="input"]:hover {{ border-color:var(--rose) !important; }}
+.stApp [data-testid="stNumberInput"] div[data-baseweb="input"]:focus-within {{ border-color:var(--rose) !important; box-shadow:0 0 0 4px rgba(203,112,135,.2); }}
+.stApp [data-testid="stNumberInput"] input {{ background:#FFF1E4 !important; color:var(--plum) !important; -webkit-text-fill-color:var(--plum) !important; caret-color:var(--plum); font-weight:600; }}
+.stApp [data-testid="stNumberInput"] button {{ background:var(--blush) !important; color:var(--plum) !important; border:0 !important; }}
+.stApp [data-testid="stNumberInput"] button:hover {{ background:var(--pink) !important; }}
+.stApp [data-testid="stNumberInput"] button svg {{ fill:var(--plum) !important; color:var(--plum) !important; }}
+.stApp [data-testid="stTooltipIcon"] svg {{ color:var(--muted) !important; }}
 
 /* buttons */
 .stApp .stButton > button, .stApp button[kind="primary"] {{ background:var(--rose); border:0; border-radius:14px; padding:.7rem 1.2rem; box-shadow:0 14px 26px -16px rgba(113,61,80,.95); transition:.2s; }}
